@@ -173,6 +173,7 @@ CREATE TABLE IF NOT EXISTS leads (
   phone             VARCHAR(32)  NOT NULL,
   email             VARCHAR(255),
   payload           JSONB,
+  visit             JSONB,
   consent_given     BOOLEAN      NOT NULL DEFAULT FALSE,
   consent_marketing BOOLEAN      NOT NULL DEFAULT FALSE,
   consent_at        TIMESTAMPTZ  NOT NULL DEFAULT NOW(),

@@ -5,6 +5,7 @@ const fs = require('fs');
 const pool = require('../db/pool');
 const requireAuth = require('../middleware/auth');
 const { processUpload, deleteFile } = require('../middleware/upload');
+const { describeSource, describePages } = require('../lib/visit');
 
 // CSV-экранирование по RFC 4180 + защита от CSV-инъекции в Excel.
 function csvEscape(v) {
@@ -835,7 +836,9 @@ router.get('/leads/:id', async function (req, res) {
     renderAdmin(res, 'leads/show', {
       pageTitle: 'Заявка #' + req.params.id,
       active: 'leads',
-      lead: result.rows[0]
+      lead: result.rows[0],
+      visitSource: describeSource(result.rows[0].visit),
+      visitPages: describePages(result.rows[0].visit)
     });
   } catch (err) {
     console.error(err);

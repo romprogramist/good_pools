@@ -25,6 +25,18 @@
   <div style="color:#71717a;">Страница</div>
   <div><%= lead.page_path || '—' %></div>
 
+  <div style="color:#71717a;">Откуда пришёл</div>
+  <div><%= visitSource || '—' %></div>
+
+  <div style="color:#71717a;">Что смотрел</div>
+  <div>
+    <% if (visitPages.length) { %>
+      <% visitPages.forEach(function (p, i) { %><div><%= (i + 1) + '. ' + p %></div><% }) %>
+    <% } else { %>
+      <span style="color:#71717a;">—</span>
+    <% } %>
+  </div>
+
   <div style="color:#71717a;">Имя</div>
   <div><%= lead.name %></div>
 
