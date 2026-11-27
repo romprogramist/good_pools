@@ -22,6 +22,11 @@ test('страницы режутся по количеству, длине и �
   assert.strictEqual(last.sec, 0);
 });
 
+test('/index.html и / склеиваются в одну главную', () => {
+  const v = sanitizeVisit({ pages: [{ path: '/index.html', sec: 5 }, { path: '/models.html', sec: 2 }, { path: '/', sec: 4 }] });
+  assert.deepStrictEqual(describePages(v), ['Главная (0:09)', 'Модели (0:02)']);
+});
+
 test('источник: прямой заход, поиск, соцсеть, чужой сайт', () => {
   assert.strictEqual(describeSource(sanitizeVisit({ landing: '/' })), 'Прямой заход');
   assert.strictEqual(describeSource(sanitizeVisit({ referrer: 'https://yandex.ru/search/?text=x' })), 'Поиск Яндекс');
